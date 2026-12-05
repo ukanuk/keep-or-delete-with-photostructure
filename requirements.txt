@@ -1,4 +1,14 @@
-# Python 3.10 or newer. Python 2 is not supported.
+# Python 3.11 or newer. Pillow 13 dropped 3.10.
 # Tkinter ships with the official Python 3 Windows installer (Tcl/Tk option).
-# Pillow is optional: image preview in the selected-result pane.
-Pillow>=10.0.0
+#
+# Everything below is optional. The app runs without these packages.
+# pip install -r requirements.txt still installs them for preview and theming.
+#
+# Pillow: image preview in Details
+Pillow>=13.0.0,<14
+# sv-ttk: Sun Valley ttk theme (set_theme / get_theme; sv_gif/ supplies GIF sprites)
+sv-ttk>=2.6.0,<3
+# darkdetect: follow the OS light/dark setting
+darkdetect>=0.8.0,<1
+# pywinstyles: Windows title-bar color
+pywinstyles>=1.8.0,<2

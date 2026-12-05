@@ -1,5 +1,6 @@
 @echo off
 setlocal
+set "NoDefaultCurrentDirectoryInExePath=1"
 set "SCRIPT=%~dp0keep-or-delete-with-photostructure.py"
 if not exist "%SCRIPT%" set "SCRIPT=%USERPROFILE%\keep-or-delete-with-photostructure\keep-or-delete-with-photostructure.py"
 if not exist "%SCRIPT%" (
@@ -8,7 +9,8 @@ if not exist "%SCRIPT%" (
   exit /b 1
 )
 
-if exist "%~dp0pythonw.exe" (
+rem Only trust a pythonw next to this .cmd when the .py is there too (not a stray copy in Downloads).
+if exist "%~dp0keep-or-delete-with-photostructure.py" if exist "%~dp0pythonw.exe" (
   start "" "%~dp0pythonw.exe" "%SCRIPT%"
   exit /b 0
 )
